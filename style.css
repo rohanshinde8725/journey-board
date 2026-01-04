@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eee;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+#header {
+    width: 95%;
+    margin: 20px auto 0;
+    background: white;
+}
+
+#head {
+    background: #2E5483;
+    color: white;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+}
+
+#head h1 {
+    padding: 0 25px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+#head span {
+    font-weight: 400;
+}
+
+/* TASK */
+.task-overview {
+    padding: 20px 25px;
+    cursor: pointer;
+}
+
+.task-overview h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.task-overview i {
+    transition: transform 0.3s ease;
+}
+
+.task-description {
+    padding: 0 25px 20px;
+    display: none;
+}
+
+.journey.expanded .task-description {
+    display: block;
+}
+
+/* MAIN GRID */
+#main {
+    width: 95%;
+    margin: 5px auto;
+    background: white;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.main-div {
+    width: 24%;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-div img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    padding: 15px;
+}
+
+.asset-description {
+    padding: 0 15px 15px;
+}
+
+.asset-description h3 {
+    margin-bottom: 6px;
+}
+
+.asset-description p {
+    font-size: 14px;
+    color: #555;
+    display: none;
+}
+
+/* EXPANDED */
+.journey.expanded #main {
+    flex-direction: column;
+}
+
+.journey.expanded .main-div {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 15px;
+    gap: 16px;               
+}
+
+.journey.expanded .main-div img {
+    width: 180px;
+    height: 120px;
+    object-fit: cover;
+    padding: 0;
+    flex-shrink: 0;          
+}
+
+.journey.expanded .asset-description {
+    padding: 0;
+    flex: 1;                 
+}
+
+.journey.expanded .task-overview i {
+    transform: rotate(90deg);
+}
+
+.journey.expanded .asset-description p{
+    display: block;
+}
+
+
+@media (max-width: 900px) {
+
+    #main {
+        flex-direction: column;
+    }
+
+    .main-div {
+        width: 100%;
+    }
+
+    .journey.expanded .main-div {
+        flex-direction: row;
+    }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 500px) {
+
+    .main-div {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .journey.expanded .main-div {
+        flex-direction: column;
+    }
+
+    .journey.expanded .main-div img {
+        width: 100%;
+        height: auto;
+    }
+
+    .journey.expanded .main-div h3,
+    .journey.expanded .main-div p {
+        padding-top: 10px;
+    }
+}
